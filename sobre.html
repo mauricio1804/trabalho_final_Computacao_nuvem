@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre | KickStream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Página inicial da KickStream">
+        <span class="brand-mark">KS</span>
+        <span>KickStream</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Jogos</a>
+        <a class="active" href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </header>
+
+    <main class="content-page">
+      <section class="text-hero">
+        <p class="eyebrow">Sobre o projeto</p>
+        <h1>Uma vitrine esportiva para demonstrar infraestrutura em nuvem.</h1>
+        <p>
+          A KickStream organiza jogos de futebol por campeonato, data, equipes e
+          disponibilidade. O objetivo principal é demonstrar uma aplicação web
+          conectada a serviços AWS, usando DynamoDB como banco de dados para o
+          catálogo de partidas.
+        </p>
+      </section>
+
+      <section class="info-grid">
+        <article>
+          <h2>Catálogo dinâmico</h2>
+          <p>
+            A página inicial foi preparada para buscar jogos em uma API HTTP. Essa
+            API pode ser implementada com API Gateway e Lambda consultando a tabela
+            <strong>kickstream-jogos</strong> no DynamoDB.
+          </p>
+        </article>
+        <article>
+          <h2>Player mockado</h2>
+          <p>
+            O botão Assistir abre uma simulação de player ou um vídeo público,
+            mantendo o foco do trabalho na arquitetura, nos dados e na entrega da
+            interface.
+          </p>
+        </article>
+        <article>
+          <h2>Experiência responsiva</h2>
+          <p>
+            O visual em modo escuro foi pensado para lembrar plataformas de
+            streaming, funcionando bem em telas de celular, notebook e desktop.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>KickStream</span>
+      <span>Catálogo de futebol em nuvem.</span>
+    </footer>
+  </body>
+</html>

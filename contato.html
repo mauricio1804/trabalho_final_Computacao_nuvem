@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contato | KickStream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Página inicial da KickStream">
+        <span class="brand-mark">KS</span>
+        <span>KickStream</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Jogos</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="active" href="contato.html">Contato</a>
+      </nav>
+    </header>
+
+    <main class="content-page contact-layout">
+      <section class="text-hero">
+        <p class="eyebrow">Contato</p>
+        <h1>Fale com a equipe KickStream.</h1>
+        <p>
+          Envie dúvidas, sugestões ou observações sobre o catálogo. Este formulário
+          é estático e pode ser integrado futuramente a Lambda, SES ou outro serviço.
+        </p>
+      </section>
+
+      <form class="contact-form" id="contactForm">
+        <label>
+          Nome
+          <input type="text" name="nome" placeholder="Seu nome" required />
+        </label>
+        <label>
+          E-mail
+          <input type="email" name="email" placeholder="voce@email.com" required />
+        </label>
+        <label>
+          Assunto
+          <select name="assunto" required>
+            <option value="">Selecione</option>
+            <option>Catálogo de jogos</option>
+            <option>Infraestrutura AWS</option>
+            <option>Suporte</option>
+          </select>
+        </label>
+        <label>
+          Mensagem
+          <textarea name="mensagem" rows="6" placeholder="Digite sua mensagem" required></textarea>
+        </label>
+        <button class="primary-button" type="submit">Enviar mensagem</button>
+        <p id="contactFeedback" class="form-feedback" role="status"></p>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <span>KickStream</span>
+      <span>Contato estático pronto para integração.</span>
+    </footer>
+
+    <script>
+      document.getElementById("contactForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        document.getElementById("contactFeedback").textContent =
+          "Mensagem registrada localmente. Integre este formulário a uma API para envio real.";
+        event.target.reset();
+      });
+    </script>
+  </body>
+</html>
