@@ -1,4 +1,4 @@
-const API_URL = "";
+const API_URL = "https://toze3lm6aqf53hawkmh5zjygr40iisqh.lambda-url.us-east-2.on.aws/";
 const FALLBACK_VIDEO_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
 const mockJogos = [
