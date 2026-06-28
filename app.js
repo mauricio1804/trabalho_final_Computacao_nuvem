@@ -1,100 +1,6 @@
 const API_URL = "https://toze3lm6aqf53hawkmh5zjygr40iisqh.lambda-url.us-east-2.on.aws/";
 const FALLBACK_VIDEO_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
-const mockJogos = [
-  {
-    jogoId: "J001",
-    titulo: "Flamengo x Fluminense",
-    campeonato: "Campeonato Carioca",
-    data: "2025-03-15",
-    horario: "16:00",
-    time_casa: "Flamengo",
-    time_visitante: "Fluminense",
-    placar: "3 x 1",
-    status: "Disponível",
-    duracao_min: 110,
-    avaliacao: 4.8,
-    descricao: "Clássico carioca válido pela fase de grupos do Cariocão 2025.",
-    url_thumb: "https://via.placeholder.com/600x340/151515/e50914?text=FLA+x+FLU",
-    url_video: "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-  },
-  {
-    jogoId: "J002",
-    titulo: "Palmeiras x Corinthians",
-    campeonato: "Campeonato Paulista",
-    data: "2025-04-02",
-    horario: "20:30",
-    time_casa: "Palmeiras",
-    time_visitante: "Corinthians",
-    placar: "1 x 1",
-    status: "Disponível",
-    duracao_min: 103,
-    avaliacao: 4.6,
-    descricao: "Derby paulista com disputa intensa no meio-campo e decisão nos minutos finais.",
-    url_thumb: "https://via.placeholder.com/600x340/152019/ffffff?text=PAL+x+COR"
-  },
-  {
-    jogoId: "J003",
-    titulo: "Brasil x Argentina",
-    campeonato: "Eliminatórias",
-    data: "2025-06-11",
-    horario: "21:00",
-    time_casa: "Brasil",
-    time_visitante: "Argentina",
-    placar: "",
-    status: "Ao Vivo",
-    duracao_min: 0,
-    avaliacao: 4.9,
-    descricao: "Confronto continental com transmissão em andamento no catálogo da KickStream.",
-    url_thumb: "https://via.placeholder.com/600x340/10213a/ffffff?text=BRA+x+ARG"
-  },
-  {
-    jogoId: "J004",
-    titulo: "Real Madrid x Barcelona",
-    campeonato: "La Liga",
-    data: "2025-09-27",
-    horario: "17:00",
-    time_casa: "Real Madrid",
-    time_visitante: "Barcelona",
-    placar: "",
-    status: "Em Breve",
-    duracao_min: 0,
-    avaliacao: 4.7,
-    descricao: "El Clásico agendado para entrar no catálogo assim que estiver disponível.",
-    url_thumb: "https://via.placeholder.com/600x340/1b1726/ffffff?text=RMA+x+BAR"
-  },
-  {
-    jogoId: "J005",
-    titulo: "Manchester City x Liverpool",
-    campeonato: "Premier League",
-    data: "2025-05-18",
-    horario: "12:30",
-    time_casa: "Manchester City",
-    time_visitante: "Liverpool",
-    placar: "2 x 2",
-    status: "Disponível",
-    duracao_min: 108,
-    avaliacao: 4.5,
-    descricao: "Jogo de alta intensidade pela reta final da Premier League.",
-    url_thumb: "https://via.placeholder.com/600x340/101820/ffffff?text=MCI+x+LIV"
-  },
-  {
-    jogoId: "J006",
-    titulo: "Cruzeiro x Atlético-MG",
-    campeonato: "Campeonato Mineiro",
-    data: "2025-07-06",
-    horario: "18:00",
-    time_casa: "Cruzeiro",
-    time_visitante: "Atlético-MG",
-    placar: "",
-    status: "Em Breve",
-    duracao_min: 0,
-    avaliacao: 4.4,
-    descricao: "Clássico mineiro cadastrado para exibição futura.",
-    url_thumb: "https://via.placeholder.com/600x340/112f51/ffffff?text=CRU+x+CAM"
-  }
-];
-
 let jogos = [];
 
 const elements = {
@@ -118,10 +24,12 @@ async function carregarJogos() {
   elements.gamesGrid.innerHTML = "";
 
   try {
-    jogos = API_URL ? await buscarJogosDaApi() : mockJogos;
+    jogos = await buscarJogosDaApi();
   } catch (error) {
-    console.warn("Falha ao buscar API. Usando dados locais.", error);
-    jogos = mockJogos;
+    console.error("Falha ao buscar dados do DynamoDB.", error);
+    elements.gamesGrid.innerHTML = "<p style='color:red;text-align:center'>Erro ao carregar jogos. Tente novamente.</p>";
+    elements.loadingState.classList.add("hidden");
+    return;
   }
 
   elements.loadingState.classList.add("hidden");
@@ -156,7 +64,7 @@ function preencherFiltroCampeonatos(lista) {
 function atualizarResumo(lista) {
   elements.totalJogos.textContent = lista.length;
   elements.totalDisponiveis.textContent = lista.filter(
-    (jogo) => jogo.status === "Disponível" || jogo.status === "Ao Vivo"
+    (jogo) => jogo.status === "Disponivel" || jogo.status === "Ao Vivo"
   ).length;
 }
 
@@ -189,13 +97,13 @@ function criarCardJogo(jogo) {
 
   const statusClass = {
     "Ao Vivo": "live",
-    "Disponível": "available",
+    "Disponivel": "available",
     "Em Breve": "soon"
   }[jogo.status] || "";
 
   const dataFormatada = formatarData(jogo.data);
   const placar = jogo.placar && jogo.placar.trim() ? jogo.placar : "A definir";
-  const podeAssistir = jogo.status === "Disponível" || jogo.status === "Ao Vivo";
+  const podeAssistir = jogo.status === "Disponivel" || jogo.status === "Ao Vivo";
 
   card.innerHTML = `
     <div class="thumb-wrap">
@@ -241,10 +149,7 @@ function fecharPlayer() {
 }
 
 function formatarData(dataIso) {
-  if (!dataIso) {
-    return "Data não informada";
-  }
-
+  if (!dataIso) return "Data não informada";
   const [ano, mes, dia] = dataIso.split("-");
   return `${dia}/${mes}/${ano}`;
 }
@@ -271,14 +176,10 @@ elements.statusFiltro.addEventListener("change", renderizarJogos);
 elements.buscaFiltro.addEventListener("input", renderizarJogos);
 elements.modalClose.addEventListener("click", fecharPlayer);
 elements.modal.addEventListener("click", (event) => {
-  if (event.target === elements.modal) {
-    fecharPlayer();
-  }
+  if (event.target === elements.modal) fecharPlayer();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    fecharPlayer();
-  }
+  if (event.key === "Escape") fecharPlayer();
 });
 
 carregarJogos();
